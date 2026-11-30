@@ -1,0 +1,75 @@
+{
+	"name": "Global Spelling Bee",
+	"tagline": "A spelling bee where the world competes",
+	"description": {
+		"project": "A competitive spelling game where players listen to AI-generated pronunciations, read word definitions, and progress through increasingly difficult words.",
+		"technical": "A full-stack Next.js application using Server Actions, PostgreSQL, Drizzle ORM, Better Auth, OpenAI text-to-speech, FFmpeg audio processing, and S3-compatible object storage."
+	},
+	"urls": {
+		"website": "https://bee.loremus.gay",
+		"repository": "https://github.com/Loremus299/global-spelling-bee"
+	},
+	"tech": [
+		"Next.js",
+		"React",
+		"TypeScript",
+		"Tailwind CSS",
+		"Radix UI",
+		"Drizzle ORM",
+		"PostgreSQL",
+		"Better Auth",
+		"OpenAI",
+		"FFmpeg",
+		"Datamuse",
+		"AWS S3 SDK",
+		"Docker"
+	],
+	"highlights": [
+		"Progressive difficulty based on the player's current score",
+		"AI-generated text-to-speech pronunciation",
+		"FFmpeg-powered silence removal and audio validation",
+		"Anonymous play with account-linking support",
+		"Persistent game sessions and global leaderboard",
+		"Cached TTS assets and signed S3 playback URLs",
+		"Google, GitHub, Discord, and anonymous authentication",
+		"Dockerized Next.js deployment",
+		"Structured logging and typed server-action results"
+	],
+	"features": [
+		{
+			"name": "Adaptive Word Selection",
+			"description": "Selects words of increasing length as the player's score grows.",
+			"implementation": "Datamuse supplies dictionary words according to dynamically calculated length ranges, while the result is stored in a persistent game session.",
+			"tech": ["Datamuse API", "TypeScript", "PostgreSQL"]
+		},
+		{
+			"name": "Audio Pronunciation",
+			"description": "Generates and caches an audio pronunciation for every new word.",
+			"implementation": "OpenAI generates TTS audio, FFmpeg removes silence and validates the recording, then the processed MP3 is uploaded to S3-compatible storage.",
+			"tech": ["OpenAI", "FFmpeg", "AWS SDK", "S3"]
+		},
+		{
+			"name": "Global Leaderboard",
+			"description": "Ranks registered players and highlights the current session.",
+			"implementation": "Registered player scores are queried from PostgreSQL and cached with Next.js cache tags, with the active temporary score appended and sorted locally.",
+			"tech": ["Next.js Cache", "Drizzle ORM", "PostgreSQL"]
+		},
+		{
+			"name": "Anonymous and Social Play",
+			"description": "Allows immediate play without registration and conversion to a permanent account.",
+			"implementation": "Better Auth creates anonymous identities, while account linking transfers progress when a player signs in with Google, GitHub, or Discord.",
+			"tech": ["Better Auth", "OAuth", "PostgreSQL"]
+		},
+		{
+			"name": "Persistent Game Sessions",
+			"description": "Maintains a player's active word and temporary run score.",
+			"implementation": "A Drizzle game-session record stores ownership, current word, and temporary score; it is reused between requests and removed after an incorrect answer.",
+			"tech": ["Drizzle ORM", "PostgreSQL", "Server Actions"]
+		}
+	],
+	"status": "in-development",
+	"presentation": {
+		"poster": "https://bee.loremus.gay",
+		"logo": "https://bee.loremus.gay"
+	}
+}
