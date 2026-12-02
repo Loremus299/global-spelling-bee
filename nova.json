@@ -67,7 +67,7 @@
 			"tech": ["Drizzle ORM", "PostgreSQL", "Server Actions"]
 		}
 	],
-	"status": "in-development",
+	"status": "maintained",
 	"presentation": {
 		"poster": "https://bee.loremus.gay",
 		"logo": "https://bee.loremus.gay"
