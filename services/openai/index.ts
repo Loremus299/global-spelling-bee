@@ -9,6 +9,12 @@ import Ffmpeg from "fluent-ffmpeg";
 import { readFile, writeFile } from "fs/promises";
 import { OpenAI } from "openai";
 
+import ffmpegPath from "ffmpeg-static";
+import ffprobe from "@ffprobe-installer/ffprobe";
+
+Ffmpeg.setFfmpegPath(ffmpegPath!);
+Ffmpeg.setFfprobePath(ffprobe.path);
+
 export default async function OpenAIPipeline(wordObject: {
 	word: string;
 	definition: string;
