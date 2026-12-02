@@ -59,7 +59,7 @@ async function OpenAIRequest(word: string): Promise<Result<string, string>> {
         professionalism.`,
 		});
 		const audio = Buffer.from(await mp3.arrayBuffer());
-		await writeFile(`./${id}.mp3`, audio);
+		await writeFile(`/tmp/${id}.mp3`, audio);
 		log.withMetadata({ filename: id }).info("OpenAIRequest saved the file");
 		return { success: true, data: id };
 	} catch {
@@ -75,9 +75,9 @@ async function deleteSilence(filename: string): Promise<Result<null, string>> {
 		log.withMetadata({ filename }).info("Triggered deleteSilence");
 
 		await new Promise<void>((resolve, reject) => {
-			Ffmpeg(`./${filename}.mp3`)
+			Ffmpeg(`/tmp/${filename}.mp3`)
 				.audioFilters("silenceremove=1:0:-50dB")
-				.saveToFile(`./${filename}-2.mp3`)
+				.saveToFile(`/tmp/${filename}-2.mp3`)
 				.on("end", async () => {
 					resolve();
 				})
@@ -97,7 +97,7 @@ async function TTSValidation(filename: string): Promise<Result<null, string>> {
 	try {
 		const ffmpeg = await new Promise<string>((resolve) => {
 			let mpreglog = "";
-			Ffmpeg(`./${filename}.mp3`)
+			Ffmpeg(`/tmp/${filename}.mp3`)
 				.audioFilters("silencedetect=-50dB:d=0")
 				.format("null")
 				.output("pipe:1")
@@ -112,7 +112,7 @@ async function TTSValidation(filename: string): Promise<Result<null, string>> {
 		const duration = parseFloat(match![1]);
 
 		const length = await new Promise<number>((resolve) => {
-			Ffmpeg.ffprobe(`./${filename}.mp3`, (_err, meta) => {
+			Ffmpeg.ffprobe(`/tmp/${filename}.mp3`, (_err, meta) => {
 				resolve(meta.format.duration!);
 			});
 		});
@@ -147,7 +147,7 @@ async function storeWordObject(
 			new PutObjectCommand({
 				Bucket: process.env.BUCKET_NAME!,
 				Key: id,
-				Body: Buffer.from((await readFile(`./${id}-2.mp3`)).buffer),
+				Body: Buffer.from((await readFile(`/tmp/${id}-2.mp3`)).buffer),
 				ContentType: "audio/mp3",
 			}),
 		);
