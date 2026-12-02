@@ -20,6 +20,7 @@ export default function SaveScore(props: {
 	};
 }) {
 	const router = useRouter();
+
 	if (props.data.anondata) {
 		return (
 			<Dialog>
