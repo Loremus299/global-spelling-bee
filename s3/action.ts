@@ -16,7 +16,6 @@ function revalidatePeriod() {
 }
 
 export async function getObject(key: string) {
-	"use cache";
 	cacheLife({ revalidate: revalidatePeriod() });
 	if (process.env.NODE_ENV == "development") {
 		await new Promise((resolve) => setTimeout(resolve, 10000));
