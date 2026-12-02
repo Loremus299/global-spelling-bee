@@ -21,7 +21,7 @@ export async function updateScore(id: string) {
 			headers: await headers(),
 		});
 
-		await fetch(
+		const res = await fetch(
 			`https://discord.com/api/v10/users/@me/applications/${process.env.DISCORD_CLIENT_ID}/role-connection`,
 			{
 				method: "PUT",
@@ -35,6 +35,8 @@ export async function updateScore(id: string) {
 				}),
 			},
 		);
+
+		log.info(`discord push: ${res.status} ${await res.text()}`);
 
 		await db
 			.update(user)

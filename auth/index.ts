@@ -71,7 +71,9 @@ export const auth = betterAuth({
 							}),
 						},
 					);
-				} catch {}
+				} catch (e) {
+					console.error("discord push threw:", e);
+				}
 
 				await db
 					.update(user)
