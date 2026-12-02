@@ -143,12 +143,6 @@ async function storeWordObject(
 ): Promise<Result<null, string>> {
 	log.withMetadata({ id, wordObject }).info("Triggered storeWordObject");
 	try {
-		await db.insert(words).values({
-			id: id,
-			word: wordObject.word,
-			definition: wordObject.definition,
-		});
-
 		await s3.send(
 			new PutObjectCommand({
 				Bucket: process.env.BUCKET_NAME!,
@@ -157,6 +151,12 @@ async function storeWordObject(
 				ContentType: "audio/mp3",
 			}),
 		);
+		await db.insert(words).values({
+			id: id,
+			word: wordObject.word,
+			definition: wordObject.definition,
+		});
+
 		log
 			.withMetadata({ id, wordObject })
 			.info("Exited storeWordObject successfully");
